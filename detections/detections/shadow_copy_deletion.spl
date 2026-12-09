@@ -1,0 +1,14 @@
+index=wineventlog OR index=sysmon
+  (EventCode=1 OR EventCode=4688)
+| eval cmd=lower(coalesce(CommandLine,
+      Process_Command_Line))
+| where match(cmd,"vssadmin.+delete.+shadows")
+   OR match(cmd,"win32_shadowcopy.+(remove-wmiobject|delete)")
+   OR match(cmd,"wmic.+shadowcopy.+delete")
+   OR match(cmd,"wbadmin.+delete")
+   OR match(cmd,"bcdedit.+recoveryenabled.+no")
+| bin _time span=10m
+| stats dc(host) as hosts values(host) as host_list
+    values(cmd) as cmd by _time, user
+| eval severity=if(hosts>=3,"critical","high")
+| sort - hosts
