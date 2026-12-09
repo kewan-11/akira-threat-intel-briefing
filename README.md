@@ -1,5 +1,5 @@
 # akira-threat-intel-briefing
-hreat intelligence briefing on Akira ransomware for a healthcare MSSP client, with Splunk detections (ECA Cohort 2 Capstone)
+Threat intelligence briefing on Akira ransomware for a healthcare MSSP client, with Splunk detections (ECA Cohort 2 Capstone)
 # Akira Ransomware: Threat Intelligence Briefing
 
 Capstone project for Ellington Cyber Academy (Cohort 2), Cyber Defense Analyst track.
